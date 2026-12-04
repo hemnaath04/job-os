@@ -53,7 +53,7 @@ from job_os.schemas.resumes import (
     TailorAgentOutput,
     TailorAnalysis,
 )
-from job_os.services import ats_profiles, eligibility_gate
+from job_os.services import ats_profiles, claim_guard, eligibility_gate
 from job_os.services.availability import (
     AVAILABILITY_GAP_REQUIREMENT,
     AVAILABILITY_GAP_WHY,
@@ -2228,12 +2228,16 @@ def _sanitize_selected_bullets(
             continue
         expected_section = section_for_kind.get(fact.kind)
         source_context = source.text + "\n" + json.dumps(fact.payload or {}, ensure_ascii=False)
-        added_numbers = set(NUMBER_RE.findall(selected_bullet.rewritten_text)) - set(
-            NUMBER_RE.findall(source_context)
+        # Compared as normalized claims, not surface strings, so "1,200" matches
+        # "1200" and "PostgreSQL" matches "Postgres", while "tripled", "Snowflake"
+        # and "thousands" count as the claims they are. See claim_guard and the
+        # labeled set under tests/fixtures/fabrication_guard.
+        added_numbers = claim_guard.added_quantities(
+            selected_bullet.rewritten_text, source_context
         )
-        added_technologies = _technology_terms(
-            selected_bullet.rewritten_text
-        ) - _technology_terms(source_context)
+        added_technologies = claim_guard.added_technologies(
+            selected_bullet.rewritten_text, source_context
+        )
         wrong_section = (
             expected_section is None
             or selected_bullet.target_section != expected_section
@@ -2262,6 +2266,11 @@ def _sanitize_selected_bullets(
         # right there and it is already true.
         if drops_team_credit(selected_bullet.rewritten_text, source.text):
             padding_flags.append("dropped_team_credit")
+        # Or keep the work and promote the person: "Wrote SQL reports" becoming
+        # "Spearheaded company-wide SQL reporting".
+        padding_flags.extend(
+            claim_guard.role_inflation(selected_bullet.rewritten_text, source.text)
+        )
         if added_numbers or added_technologies or wrong_section or padding_flags:
             log.warning(
                 "tailor.unsafe_rewrite_reverted",
@@ -2342,9 +2351,8 @@ def _safe_summary(
         {"master": master_json_resume, "facts": facts_payload},
         ensure_ascii=False,
     )
-    if (
-        set(NUMBER_RE.findall(summary)) - set(NUMBER_RE.findall(source))
-        or _technology_terms(summary) - _technology_terms(source)
+    if claim_guard.added_quantities(summary, source) or claim_guard.added_technologies(
+        summary, source
     ):
         log.warning("tailor.unsafe_summary_reverted")
         return None, "summary_rejected(introduced an unverified metric or technology)"

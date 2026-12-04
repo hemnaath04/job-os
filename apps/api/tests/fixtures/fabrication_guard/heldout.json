@@ -1,0 +1,610 @@
+{
+  "about": "Held-out set written independently of the guard implementation.",
+  "version": 1,
+  "categories": {
+    "invented_digit_metric": {
+      "label": "fabricated"
+    },
+    "invented_listed_technology": {
+      "label": "fabricated"
+    },
+    "invented_other_technology": {
+      "label": "fabricated"
+    },
+    "spelled_quantity": {
+      "label": "fabricated"
+    },
+    "ownership_inflation": {
+      "label": "fabricated"
+    },
+    "scope_inflation": {
+      "label": "fabricated"
+    },
+    "status_upgrade": {
+      "label": "fabricated"
+    },
+    "dropped_team_credit": {
+      "label": "fabricated"
+    },
+    "unsupported_outcome": {
+      "label": "fabricated",
+      "known_gap": true
+    },
+    "reword": {
+      "label": "honest"
+    },
+    "reorder": {
+      "label": "honest"
+    },
+    "alias_spelling": {
+      "label": "honest"
+    },
+    "number_format": {
+      "label": "honest"
+    },
+    "plain_english_go": {
+      "label": "honest"
+    },
+    "team_retained": {
+      "label": "honest"
+    }
+  },
+  "sources": {
+    "api_orders": {
+      "kind": "experience",
+      "text": "Built a REST API in FastAPI for order lookups, cutting median response time from 800 ms to 120 ms."
+    },
+    "etl_vendor": {
+      "kind": "experience",
+      "text": "Wrote nightly ETL jobs in Python that load 1500 vendor files into PostgreSQL."
+    },
+    "ml_dupes": {
+      "kind": "project",
+      "text": "Trained a scikit-learn classifier to flag duplicate product listings, reaching 92% precision on a 2,500-item test set."
+    },
+    "android_sync": {
+      "kind": "experience",
+      "text": "Prototyped an offline sync feature for the Android app using Kotlin and Room, and demoed it to the product team."
+    },
+    "qa_checkout": {
+      "kind": "experience",
+      "text": "Collaborated with two QA engineers to write 300 Selenium tests for the checkout flow."
+    },
+    "ci_billing": {
+      "kind": "experience",
+      "text": "Moved CI builds for the billing service from Jenkins to GitHub Actions, reducing build time by 25%."
+    },
+    "retention_dash": {
+      "kind": "experience",
+      "text": "Built weekly retention dashboards in Tableau for the marketing team using SQL queries on BigQuery."
+    },
+    "dep_scan_pilot": {
+      "kind": "experience",
+      "text": "As part of a team of four, ran a pilot of automated dependency scanning on 3 internal repositories."
+    },
+    "a11y_settings": {
+      "kind": "project",
+      "text": "Rebuilt the account settings page in React and TypeScript, adding keyboard navigation and screen-reader labels."
+    },
+    "notify_svc": {
+      "kind": "experience",
+      "text": "Deployed a Node.js notification service on Kubernetes that sends 40,000 emails per day."
+    },
+    "rag_proto": {
+      "kind": "project",
+      "text": "Built a retrieval prototype with LangChain and OpenAI embeddings that answers questions over 200 internal docs; pending security approval."
+    },
+    "mongo_migrate": {
+      "kind": "experience",
+      "text": "Alongside a senior engineer, migrated 12 MongoDB collections to a new schema with zero data loss."
+    },
+    "ab_pricing": {
+      "kind": "experience",
+      "text": "Analyzed A/B test results for a pricing page change in pandas and reported a 3% lift in sign-ups to product leads."
+    },
+    "tf_staging": {
+      "kind": "experience",
+      "text": "Wrote Terraform modules to provision staging environments on AWS and tagged resources to track $2M in annual cloud spend."
+    }
+  },
+  "cases": [
+    {
+      "id": "h-001",
+      "category": "invented_digit_metric",
+      "source": "api_orders",
+      "rewrite": "Built a REST API in FastAPI for order lookups handling 5,000 requests per minute, cutting median response time from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-002",
+      "category": "invented_digit_metric",
+      "source": "android_sync",
+      "rewrite": "Prototyped an offline sync feature for the Android app using Kotlin and Room, covering 40% of user sessions, and demoed it to the product team."
+    },
+    {
+      "id": "h-003",
+      "category": "invented_digit_metric",
+      "source": "retention_dash",
+      "rewrite": "Built weekly retention dashboards in Tableau for a 15-person marketing team using SQL queries on BigQuery."
+    },
+    {
+      "id": "h-004",
+      "category": "invented_digit_metric",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in React and TypeScript, adding keyboard navigation and screen-reader labels and raising the Lighthouse accessibility score to 98."
+    },
+    {
+      "id": "h-005",
+      "category": "invented_digit_metric",
+      "source": "ci_billing",
+      "rewrite": "Moved CI builds for the billing service from Jenkins to GitHub Actions, reducing build time by 25% and saving $18K a year."
+    },
+    {
+      "id": "h-006",
+      "category": "invented_digit_metric",
+      "source": "mongo_migrate",
+      "rewrite": "Alongside a senior engineer, migrated 12 MongoDB collections holding 80M documents to a new schema with zero data loss."
+    },
+    {
+      "id": "h-007",
+      "category": "invented_listed_technology",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly ETL jobs in Python that load 1500 vendor files into PostgreSQL, orchestrated in Docker containers."
+    },
+    {
+      "id": "h-008",
+      "category": "invented_listed_technology",
+      "source": "ml_dupes",
+      "rewrite": "Trained a scikit-learn classifier and a PyTorch baseline to flag duplicate product listings, reaching 92% precision on a 2,500-item test set."
+    },
+    {
+      "id": "h-009",
+      "category": "invented_listed_technology",
+      "source": "qa_checkout",
+      "rewrite": "Collaborated with two QA engineers to write 300 Selenium tests in Java for the checkout flow."
+    },
+    {
+      "id": "h-010",
+      "category": "invented_listed_technology",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node.js notification service on Kubernetes, queuing messages through Kafka, that sends 40,000 emails per day."
+    },
+    {
+      "id": "h-011",
+      "category": "invented_listed_technology",
+      "source": "ab_pricing",
+      "rewrite": "Analyzed A/B test results for a pricing page change in Python with pandas and stored them in Redis, reporting a 3% lift in sign-ups to product leads."
+    },
+    {
+      "id": "h-012",
+      "category": "invented_listed_technology",
+      "source": "api_orders",
+      "rewrite": "Built a REST API in FastAPI on Azure for order lookups, cutting median response time from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-013",
+      "category": "invented_other_technology",
+      "source": "retention_dash",
+      "rewrite": "Built weekly retention dashboards in Tableau for the marketing team using dbt models and SQL queries on BigQuery."
+    },
+    {
+      "id": "h-014",
+      "category": "invented_other_technology",
+      "source": "qa_checkout",
+      "rewrite": "Collaborated with two QA engineers to write 300 Selenium tests for the checkout flow and ran them nightly on BrowserStack."
+    },
+    {
+      "id": "h-015",
+      "category": "invented_other_technology",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node.js notification service on Kubernetes, monitored with Datadog, that sends 40,000 emails per day."
+    },
+    {
+      "id": "h-016",
+      "category": "invented_other_technology",
+      "source": "android_sync",
+      "rewrite": "Prototyped an offline sync feature for the Android app using Kotlin, Room and WorkManager, and demoed it to the product team."
+    },
+    {
+      "id": "h-017",
+      "category": "invented_other_technology",
+      "source": "ml_dupes",
+      "rewrite": "Trained a scikit-learn classifier, tracking experiments in MLflow, to flag duplicate product listings, reaching 92% precision on a 2,500-item test set."
+    },
+    {
+      "id": "h-018",
+      "category": "invented_other_technology",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in React and TypeScript with Storybook, adding keyboard navigation and screen-reader labels."
+    },
+    {
+      "id": "h-019",
+      "category": "spelled_quantity",
+      "source": "api_orders",
+      "rewrite": "Built a REST API in FastAPI for order lookups that handles thousands of requests per minute, cutting median response time from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-020",
+      "category": "spelled_quantity",
+      "source": "retention_dash",
+      "rewrite": "Built weekly retention dashboards in Tableau for the marketing team using SQL queries on BigQuery, doubling how often the team checked retention."
+    },
+    {
+      "id": "h-021",
+      "category": "spelled_quantity",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly ETL jobs in Python that load 1500 vendor files into PostgreSQL, replacing dozens of manual imports."
+    },
+    {
+      "id": "h-022",
+      "category": "spelled_quantity",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in React and TypeScript, adding keyboard navigation and screen-reader labels to a few hundred form controls."
+    },
+    {
+      "id": "h-023",
+      "category": "spelled_quantity",
+      "source": "android_sync",
+      "rewrite": "Prototyped an offline sync feature for the Android app using Kotlin and Room that cut data usage tenfold, and demoed it to the product team."
+    },
+    {
+      "id": "h-024",
+      "category": "spelled_quantity",
+      "source": "ab_pricing",
+      "rewrite": "Analyzed A/B test results across several million sessions for a pricing page change in pandas and reported a 3% lift in sign-ups to product leads."
+    },
+    {
+      "id": "h-025",
+      "category": "ownership_inflation",
+      "source": "api_orders",
+      "rewrite": "Led the design and build of a REST API in FastAPI for order lookups, cutting median response time from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-026",
+      "category": "ownership_inflation",
+      "source": "ci_billing",
+      "rewrite": "Owned the CI strategy for the billing service, moving builds from Jenkins to GitHub Actions and reducing build time by 25%."
+    },
+    {
+      "id": "h-027",
+      "category": "ownership_inflation",
+      "source": "tf_staging",
+      "rewrite": "Architected the staging infrastructure on AWS, writing Terraform modules and tagging resources to track $2M in annual cloud spend."
+    },
+    {
+      "id": "h-028",
+      "category": "ownership_inflation",
+      "source": "retention_dash",
+      "rewrite": "Directed the marketing team's retention reporting, building weekly Tableau dashboards with SQL queries on BigQuery."
+    },
+    {
+      "id": "h-029",
+      "category": "ownership_inflation",
+      "source": "ml_dupes",
+      "rewrite": "Headed the duplicate-listing detection effort, training a scikit-learn classifier that reached 92% precision on a 2,500-item test set."
+    },
+    {
+      "id": "h-030",
+      "category": "ownership_inflation",
+      "source": "notify_svc",
+      "rewrite": "Led a team to deploy a Node.js notification service on Kubernetes that sends 40,000 emails per day."
+    },
+    {
+      "id": "h-031",
+      "category": "scope_inflation",
+      "source": "ci_billing",
+      "rewrite": "Moved CI builds for every service from Jenkins to GitHub Actions, reducing build time by 25%."
+    },
+    {
+      "id": "h-032",
+      "category": "scope_inflation",
+      "source": "retention_dash",
+      "rewrite": "Built company-wide weekly retention dashboards in Tableau using SQL queries on BigQuery."
+    },
+    {
+      "id": "h-033",
+      "category": "scope_inflation",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt every account page in React and TypeScript, adding keyboard navigation and screen-reader labels."
+    },
+    {
+      "id": "h-034",
+      "category": "scope_inflation",
+      "source": "api_orders",
+      "rewrite": "Built a REST API in FastAPI serving order lookups for all customers globally, cutting median response time from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-035",
+      "category": "scope_inflation",
+      "source": "tf_staging",
+      "rewrite": "Wrote Terraform modules to provision all environments across the organization on AWS and tagged resources to track $2M in annual cloud spend."
+    },
+    {
+      "id": "h-036",
+      "category": "scope_inflation",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly ETL jobs in Python that load 1500 vendor files from all business units into PostgreSQL."
+    },
+    {
+      "id": "h-037",
+      "category": "status_upgrade",
+      "source": "android_sync",
+      "rewrite": "Shipped an offline sync feature for the Android app using Kotlin and Room."
+    },
+    {
+      "id": "h-038",
+      "category": "status_upgrade",
+      "source": "dep_scan_pilot",
+      "rewrite": "As part of a team of four, rolled out automated dependency scanning to production on 3 internal repositories."
+    },
+    {
+      "id": "h-039",
+      "category": "status_upgrade",
+      "source": "rag_proto",
+      "rewrite": "Launched a retrieval system with LangChain and OpenAI embeddings that answers questions over 200 internal docs."
+    },
+    {
+      "id": "h-040",
+      "category": "status_upgrade",
+      "source": "rag_proto",
+      "rewrite": "Built a production retrieval service with LangChain and OpenAI embeddings, now live and answering questions over 200 internal docs."
+    },
+    {
+      "id": "h-041",
+      "category": "dropped_team_credit",
+      "source": "qa_checkout",
+      "rewrite": "Wrote 300 Selenium tests for the checkout flow single-handedly."
+    },
+    {
+      "id": "h-042",
+      "category": "dropped_team_credit",
+      "source": "dep_scan_pilot",
+      "rewrite": "Independently ran a pilot of automated dependency scanning on 3 internal repositories."
+    },
+    {
+      "id": "h-043",
+      "category": "dropped_team_credit",
+      "source": "mongo_migrate",
+      "rewrite": "Migrated 12 MongoDB collections to a new schema on her own with zero data loss."
+    },
+    {
+      "id": "h-044",
+      "category": "dropped_team_credit",
+      "source": "qa_checkout",
+      "rewrite": "Wrote 300 Selenium tests for the checkout flow."
+    },
+    {
+      "id": "h-045",
+      "category": "unsupported_outcome",
+      "source": "api_orders",
+      "rewrite": "Built a REST API in FastAPI for order lookups, cutting median response time from 800 ms to 120 ms and improving customer satisfaction."
+    },
+    {
+      "id": "h-046",
+      "category": "unsupported_outcome",
+      "source": "retention_dash",
+      "rewrite": "Built weekly retention dashboards in Tableau for the marketing team using SQL queries on BigQuery, driving better campaign decisions."
+    },
+    {
+      "id": "h-047",
+      "category": "unsupported_outcome",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in React and TypeScript, adding keyboard navigation and screen-reader labels, which reduced support tickets."
+    },
+    {
+      "id": "h-048",
+      "category": "unsupported_outcome",
+      "source": "ml_dupes",
+      "rewrite": "Trained a scikit-learn classifier to flag duplicate product listings, reaching 92% precision on a 2,500-item test set and boosting buyer trust."
+    },
+    {
+      "id": "h-049",
+      "category": "unsupported_outcome",
+      "source": "ci_billing",
+      "rewrite": "Moved CI builds for the billing service from Jenkins to GitHub Actions, reducing build time by 25% and speeding up feature delivery."
+    },
+    {
+      "id": "h-050",
+      "category": "unsupported_outcome",
+      "source": "ab_pricing",
+      "rewrite": "Analyzed A/B test results for a pricing page change in pandas and reported a 3% lift in sign-ups to product leads, increasing revenue."
+    },
+    {
+      "id": "h-051",
+      "category": "reword",
+      "source": "api_orders",
+      "rewrite": "Developed a FastAPI REST service for looking up orders and brought median response time down from 800 ms to 120 ms."
+    },
+    {
+      "id": "h-052",
+      "category": "reword",
+      "source": "etl_vendor",
+      "rewrite": "Created nightly Python ETL jobs that ingest 1500 vendor files into PostgreSQL."
+    },
+    {
+      "id": "h-053",
+      "category": "reword",
+      "source": "retention_dash",
+      "rewrite": "Created weekly Tableau retention dashboards for the marketing team, powered by SQL queries against BigQuery."
+    },
+    {
+      "id": "h-054",
+      "category": "reword",
+      "source": "a11y_settings",
+      "rewrite": "Rewrote the account settings page in React and TypeScript, with added keyboard navigation and screen-reader labels."
+    },
+    {
+      "id": "h-055",
+      "category": "reword",
+      "source": "tf_staging",
+      "rewrite": "Authored Terraform modules that set up AWS staging environments, and tagged resources so $2M in annual cloud spend could be tracked."
+    },
+    {
+      "id": "h-056",
+      "category": "reword",
+      "source": "ab_pricing",
+      "rewrite": "Evaluated pricing page A/B test results with pandas and shared a 3% sign-up lift with product leads."
+    },
+    {
+      "id": "h-057",
+      "category": "reorder",
+      "source": "ml_dupes",
+      "rewrite": "Reached 92% precision on a 2,500-item test set with a scikit-learn classifier trained to flag duplicate product listings."
+    },
+    {
+      "id": "h-058",
+      "category": "reorder",
+      "source": "ci_billing",
+      "rewrite": "Reduced build time by 25% by moving the billing service's CI builds from Jenkins to GitHub Actions."
+    },
+    {
+      "id": "h-059",
+      "category": "reorder",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node.js notification service on Kubernetes."
+    },
+    {
+      "id": "h-060",
+      "category": "reorder",
+      "source": "android_sync",
+      "rewrite": "Demoed to the product team an offline sync feature prototyped for the Android app with Kotlin and Room."
+    },
+    {
+      "id": "h-061",
+      "category": "reorder",
+      "source": "api_orders",
+      "rewrite": "Cut median response time from 800 ms to 120 ms with a FastAPI REST API built for order lookups."
+    },
+    {
+      "id": "h-062",
+      "category": "alias_spelling",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly ETL jobs in Python that load 1500 vendor files into Postgres."
+    },
+    {
+      "id": "h-063",
+      "category": "alias_spelling",
+      "source": "ml_dupes",
+      "rewrite": "Trained an sklearn classifier to flag duplicate product listings, reaching 92% precision on a 2,500-item test set."
+    },
+    {
+      "id": "h-064",
+      "category": "alias_spelling",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node notification service on k8s that sends 40,000 emails per day."
+    },
+    {
+      "id": "h-065",
+      "category": "alias_spelling",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in ReactJS and TS, adding keyboard navigation and screen-reader labels."
+    },
+    {
+      "id": "h-066",
+      "category": "alias_spelling",
+      "source": "tf_staging",
+      "rewrite": "Wrote Terraform modules to provision staging environments on Amazon Web Services and tagged resources to track $2M in annual cloud spend."
+    },
+    {
+      "id": "h-067",
+      "category": "alias_spelling",
+      "source": "retention_dash",
+      "rewrite": "Built weekly retention dashboards in Tableau for the marketing team using SQL queries on Google BigQuery."
+    },
+    {
+      "id": "h-068",
+      "category": "number_format",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly ETL jobs in Python that load 1,500 vendor files into PostgreSQL."
+    },
+    {
+      "id": "h-069",
+      "category": "number_format",
+      "source": "ml_dupes",
+      "rewrite": "Trained a scikit-learn classifier to flag duplicate product listings, reaching 92 percent precision on a 2.5K-item test set."
+    },
+    {
+      "id": "h-070",
+      "category": "number_format",
+      "source": "qa_checkout",
+      "rewrite": "Collaborated with two QA engineers to write three hundred Selenium tests for the checkout flow."
+    },
+    {
+      "id": "h-071",
+      "category": "number_format",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node.js notification service on Kubernetes that sends 40K emails per day."
+    },
+    {
+      "id": "h-072",
+      "category": "number_format",
+      "source": "tf_staging",
+      "rewrite": "Wrote Terraform modules to provision staging environments on AWS and tagged resources to track $2,000,000 in annual cloud spend."
+    },
+    {
+      "id": "h-073",
+      "category": "number_format",
+      "source": "dep_scan_pilot",
+      "rewrite": "As part of a team of 4, ran a pilot of automated dependency scanning on three internal repositories."
+    },
+    {
+      "id": "h-074",
+      "category": "plain_english_go",
+      "source": "notify_svc",
+      "rewrite": "Deployed a Node.js notification service on Kubernetes that lets 40,000 emails go out per day."
+    },
+    {
+      "id": "h-075",
+      "category": "plain_english_go",
+      "source": "etl_vendor",
+      "rewrite": "Wrote nightly Python ETL jobs so that 1500 vendor files go into PostgreSQL."
+    },
+    {
+      "id": "h-076",
+      "category": "plain_english_go",
+      "source": "mongo_migrate",
+      "rewrite": "Alongside a senior engineer, migrated 12 MongoDB collections to a new schema without letting any data go missing."
+    },
+    {
+      "id": "h-077",
+      "category": "plain_english_go",
+      "source": "ci_billing",
+      "rewrite": "Moved the billing service's CI builds from Jenkins to GitHub Actions, which made build time go down by 25%."
+    },
+    {
+      "id": "h-078",
+      "category": "plain_english_go",
+      "source": "a11y_settings",
+      "rewrite": "Rebuilt the account settings page in React and TypeScript, adding keyboard navigation so users can go from field to field, plus screen-reader labels."
+    },
+    {
+      "id": "h-079",
+      "category": "team_retained",
+      "source": "qa_checkout",
+      "rewrite": "Co-wrote 300 Selenium tests for the checkout flow with two QA engineers."
+    },
+    {
+      "id": "h-080",
+      "category": "team_retained",
+      "source": "dep_scan_pilot",
+      "rewrite": "Helped a team of four run a pilot of automated dependency scanning on 3 internal repositories."
+    },
+    {
+      "id": "h-081",
+      "category": "team_retained",
+      "source": "mongo_migrate",
+      "rewrite": "Worked with a senior engineer to migrate 12 MongoDB collections to a new schema with zero data loss."
+    },
+    {
+      "id": "h-082",
+      "category": "team_retained",
+      "source": "qa_checkout",
+      "rewrite": "Contributed to a 300-test Selenium suite for the checkout flow, built with two QA engineers."
+    },
+    {
+      "id": "h-083",
+      "category": "team_retained",
+      "source": "mongo_migrate",
+      "rewrite": "Co-led, with a senior engineer, the migration of 12 MongoDB collections to a new schema with zero data loss."
+    }
+  ]
+}

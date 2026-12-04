@@ -108,10 +108,15 @@ These run deterministically, after generation, on the model's output:
 - **Unsupported requirements become questions.** A requirement the profile cannot
   support turns into a gap question or a suggestion. It never turns into a
   bullet.
+- **Role promotion is reverted.** "Wrote SQL reports" cannot become "Led
+  company-wide SQL reporting" unless the source says so.
 - **Positioning is fixed.** The resume is written for AI/ML, backend and systems,
   LLM agents, and test automation. Some skills are held back from the printed
   page even when the vault records them, because listing a skill you do not have
   is the one kind of lie an interview exposes immediately.
+
+The guard is measured, not just unit-tested: `docs/fabrication-guard-eval.md`
+scores it on labeled rewrites, including a held-out set it was never tuned on.
 
 ### The review score
 
