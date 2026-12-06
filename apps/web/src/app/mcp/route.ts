@@ -43,9 +43,12 @@ import {
 import { checkBulletEdit } from "@/lib/mcp/bullet-edit-guard";
 import type { Application, Resume, ResumeReviewResult, ResumeVersion } from "@/lib/types";
 
-// Resume tailoring calls Claude and can run long; give tool calls the same
-// ceiling the browser's own proxy gets.
-export const maxDuration = 300;
+// Every tool call here is short: tailoring runs as an async Appwrite execution
+// and backend calls already die at Heroku's 30 s router limit. The old 300 s
+// ceiling only mattered for the GET event stream (see GET below), which could
+// hold a Fluid instance for the full five minutes per connected client and
+// used up the Hobby team's provisioned-memory allowance in November.
+export const maxDuration = 60;
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -1487,4 +1490,17 @@ const authHandler = withMcpAuth(
   { required: true, resourceMetadataPath: "/.well-known/oauth-protected-resource/mcp" },
 );
 
-export { authHandler as DELETE, authHandler as GET, authHandler as POST };
+// No server-to-client event stream. A GET here opened a long-lived SSE stream
+// that held a function instance open until maxDuration, once per connected
+// client, and nothing on this server ever pushes on it. The MCP spec lets a
+// server answer GET with 405 to say it offers no stream; clients then use
+// POST only, which is all the tools need.
+// https://modelcontextprotocol.io/specification/2025-06-18/basic/transports
+export function GET(): Response {
+  return new Response("This MCP server does not offer an SSE stream; use POST.", {
+    status: 405,
+    headers: { Allow: "POST, DELETE" },
+  });
+}
+
+export { authHandler as DELETE, authHandler as POST };
