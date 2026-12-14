@@ -230,15 +230,14 @@ async def enrich_job(
         try:
             message = await create_message(
                 client,
-                model=settings.anthropic_model_extract,
+                model=settings.anthropic_model_tailor,
                 max_tokens=MAX_TOKENS,
                 system=SYSTEM_PROMPT,
                 messages=messages,
-                # Sonnet 5. Enrichment is one pass over one document with a
-                # fixed schema, which is the shape the mid tier handles well,
-                # and it runs once per job across the whole corpus so the tier
+                # Sonnet. Enrichment is one pass over one document with a
+                # fixed schema, which is the shape the mid model handles well,
+                # and it runs once per job across the whole corpus so the model
                 # choice is the single biggest lever on ingest cost.
-                extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
             )
         except anthropic.APIError as exc:
             # Already retried on the schedule in `create_message` by this point,
@@ -268,7 +267,7 @@ async def enrich_job(
 
     return _finalize(
         enrichment,
-        model=settings.anthropic_model_extract,
+        model=settings.anthropic_model_tailor,
         posted_at=posted_at,
         title_hint=title_hint,
         gaps=gaps,

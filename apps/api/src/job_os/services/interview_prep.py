@@ -990,7 +990,6 @@ async def generate_prep(
             # resume engine refuses to print, which is worse than useless.
             system=f"{SYSTEM_PROMPT}\n\n{CAREER_OPS_RULES}",
             messages=messages,
-            extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
         )
         return response_text(response), response
 

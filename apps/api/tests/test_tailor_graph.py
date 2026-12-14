@@ -58,7 +58,6 @@ async def test_tailor_langgraph_repairs_a_pass_that_left_problems(
         anthropic_api_key="test",
         anthropic_base_url="https://example.invalid",
         anthropic_model_tailor="manifest/auto",
-        manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
     )
     monkeypatch.setattr(tailor, "get_settings", lambda: settings)
@@ -101,7 +100,7 @@ async def test_tailor_langgraph_repairs_a_pass_that_left_problems(
     # problem a repair could have fixed.
     assert len(calls) == 2
     assert all("analyst step" not in call["system"] for call in calls)
-    assert calls[0]["extra_headers"] == {"x-manifest-tier": "job-os-sonnet"}
+    assert "extra_headers" not in calls[0]
     # temperature=0 on the streaming compose call was reverted: a live run
     # threw `AsyncMessages.stream() got an unexpected keyword argument
     # 'temperature'`, which this suite's own kwargs-accept-anything fakes
@@ -202,7 +201,6 @@ async def test_a_pass_cannot_raise_its_score_by_claiming_more_matches(
         anthropic_api_key="test",
         anthropic_base_url="https://example.invalid",
         anthropic_model_tailor="manifest/auto",
-        manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
     )
     monkeypatch.setattr(tailor, "get_settings", lambda: settings)

@@ -124,7 +124,6 @@ def _client(
             anthropic_api_key="test",
             anthropic_base_url="https://example.invalid",
             anthropic_model_tailor="manifest/auto",
-            manifest_tier_sonnet="job-os-sonnet",
         ),
     )
     return SimpleNamespace(messages=FakeMessages()), calls
@@ -191,7 +190,7 @@ async def test_the_request_carries_the_house_rules_and_the_evidence_ids(
     # With no common ground, the ledger says so in as many words rather than
     # being quietly absent.
     assert "EMPTY. Claim nothing." in prompt
-    assert calls[0]["extra_headers"] == {"x-manifest-tier": "job-os-sonnet"}
+    assert "extra_headers" not in calls[0]
 
 
 # ---------------------------------------------------------------------------

@@ -313,7 +313,6 @@ async def test_the_tailor_stops_before_a_single_model_call(
             anthropic_api_key="test",
             anthropic_base_url="https://example.invalid",
             anthropic_model_tailor="manifest/auto",
-            manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
         ),
     )

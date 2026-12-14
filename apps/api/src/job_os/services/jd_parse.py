@@ -1,7 +1,7 @@
 """Structured JD extraction via the configured Anthropic-compatible endpoint.
 
-Model is whatever `settings.anthropic_model_extract` points to — defaults to
-`manifest/auto` so the Manifest gateway picks the real model. Returns a
+Model is whatever `settings.anthropic_model_extract` points to (Claude Haiku
+5.5 by default). Returns a
 Pydantic-validated dict; never invents the company name (callers fall back to URL hint).
 """
 from __future__ import annotations
@@ -294,7 +294,6 @@ async def _parse_via_gateway(
                     # ceiling), and a rebuild already broke the same kwarg on the
                     # compose call. Re-add once that pin is capped below 1.0 and
                     # redeployed.
-                    extra_headers={"x-manifest-tier": settings.manifest_tier_fast},
                 ),
                 timeout=attempt_seconds,
             )

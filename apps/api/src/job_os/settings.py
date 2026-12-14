@@ -77,17 +77,16 @@ class Settings(BaseSettings):
     anthropic_base_url: str | None = None
     # Claude is the only LLM provider — retrieval, extraction, tailoring, verification.
     # We don't use embeddings; retrieval uses Claude directly over the (small) profile.
-    anthropic_model_extract: str = "manifest/auto"
-    # Named explicitly rather than "manifest/auto": probed directly against the
-    # live gateway (2026-08-18) with x-manifest-tier: job-os-sonnet set, the id
-    # sent alongside that header is decorative -- the tier alone decides the
-    # model, matching the job-os-sonnet/job-os-quality behavior documented
-    # below. Named anyway so this reads as an intentional choice rather than a
-    # placeholder, and so it stays correct if this step's tier is ever dropped.
-    anthropic_model_tailor: str = "anthropic/claude-sonnet-5-subscription"
-    anthropic_model_verify: str = "manifest/auto"
+    # Calls go straight to the Claude API (api.anthropic.com) unless
+    # ANTHROPIC_BASE_URL says otherwise. Haiku for short structured extraction,
+    # Sonnet for tailoring, review and drafting, Opus for building a LaTeX
+    # template from an uploaded resume.
+    anthropic_model_extract: str = "claude-haiku-5-5"
+    anthropic_model_tailor: str = "claude-sonnet-5-5"
+    anthropic_model_verify: str = "claude-sonnet-5-5"
+    anthropic_model_quality: str = "claude-opus-5-5"
     # Thinking effort for the analyst call, unset by default so the gateway's
-    # own default (high) applies, which is exactly what shipped before this
+    # API's default for the model applies, which is exactly what shipped before this
     # field existed. It is here to be MEASURED, not to be changed: a trace of
     # four real runs put the analyst at 57% of tailoring wall clock (184s of
     # 321s) while carrying half the input of the compose call, so effort rather
@@ -103,31 +102,9 @@ class Settings(BaseSettings):
     # change; this is an EFFORT change, and it is the one that paid off on
     # compose.
     analyst_effort: str | None = None
-    # Manifest custom routing tiers. Fast handles short structured tasks;
-    # quality is reserved for resume extraction; sonnet handles resume
-    # tailoring and the independent review/verify pass.
-    #
-    # The fast tier does not behave like the other two, and moving a step onto
-    # it is not the one-line change it looks like. Probed against the live
-    # gateway: job-os-sonnet serves claude-sonnet-5 and job-os-quality serves
-    # claude-opus-5 whatever model id they are handed, so the id is decoration
-    # there. job-os-fast honours the id instead. A bare "auto" routes to
-    # claude-opus-4-8, so sending a step there to make it cheap, without naming
-    # "claude-haiku-4-5", buys the most expensive model on the gateway.
-    #
-    # "manifest/auto", which is what ANTHROPIC_MODEL_TAILOR is set to, is worse
-    # than that: the fast tier answers 200 OK with stop_reason end_turn and the
-    # string "[Manifest M302] Model \"manifest/auto\" is not available" as the
-    # assistant's reply. Nothing raises. The caller sees a well-formed response
-    # whose text is an error message, JSON parsing fails, and a step written to
-    # fail soft returns empty as though the model had found nothing.
-    manifest_tier_fast: str = "job-os-fast"
-    manifest_tier_quality: str = "job-os-quality"
-    manifest_tier_sonnet: str = "job-os-sonnet"
-
     # `create_message` (services/llm_json.py) already retries a rate-limited or
-    # overloaded Manifest gateway on its own schedule. This key is for what
-    # that schedule cannot fix: Manifest genuinely out of capacity for minutes
+    # overloaded Claude API on its own schedule. This key is for what
+    # that schedule cannot fix: the Claude API genuinely out of capacity for minutes
     # at a stretch, across many requests in a row rather than one blip.
     # Without a fallback, every one of those requests exhausts the retry
     # schedule and then raises -- and in the tailoring pipeline specifically,
@@ -141,10 +118,10 @@ class Settings(BaseSettings):
     #
     # Defaults to None/unset, which keeps this feature completely inert:
     # `create_message` falls back to exactly today's behaviour (raise once
-    # Manifest's own retries are exhausted) until a real key is configured as
+    # the Claude API's own retries are exhausted) until a real key is configured as
     # a Heroku config var. Not read anywhere but that one fallback path, and
-    # only after Manifest's retry budget is spent on a 429/529 -- a capacity
-    # failure, never in place of Manifest's own retries and never for an
+    # only after the Claude API's retry budget is spent on a 429/529 -- a capacity
+    # failure, never in place of the Claude API's own retries and never for an
     # ordinary 4xx that would just fail the same way on another provider.
     #
     # A second fallback (Ramp Router) was drafted alongside this one and

@@ -133,7 +133,6 @@ def _settings() -> SimpleNamespace:
         anthropic_api_key="test",
         anthropic_base_url="https://example.invalid",
         anthropic_model_tailor="claude-opus-4-8",
-        manifest_tier_sonnet="job-os-sonnet",
     )
 
 
@@ -225,7 +224,7 @@ async def test_the_prompt_hands_over_the_briefing_and_the_gateway_tier(
     await _run(monkeypatch, REPLY, calls)
     assert len(calls) == 1
     call = calls[0]
-    assert call["extra_headers"]["x-manifest-tier"] == "job-os-sonnet"
+    assert "extra_headers" not in call
     prompt = call["messages"][0]["content"]
     assert "BACKED BY VERIFIED EVIDENCE" in prompt
     assert "b-js-api" in prompt  # the ids it is allowed to cite

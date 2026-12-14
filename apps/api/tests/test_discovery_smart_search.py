@@ -29,7 +29,6 @@ from job_os.services import discovery_smart_search
 class _FakeSettings:
     anthropic_api_key: str | None = "manifest-key"
     anthropic_base_url: str | None = None
-    manifest_tier_fast: str = "job-os-haiku"
     anthropic_model_extract: str = "manifest/auto"
 
 
