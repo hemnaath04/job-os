@@ -1104,7 +1104,6 @@ async def run_tailor(
             # that claims less is easier to defend. Job Match is the number that
             # moved, so Job Match is the number that decides this.
             model=settings.anthropic_model_tailor,
-            tier=settings.manifest_tier_sonnet,
             jd_parsed=jd_parsed,
             jd_clean=jd_clean,
             facts_payload=facts_payload,
@@ -1199,7 +1198,6 @@ async def run_tailor(
                 max_tokens=DRAFT_MAX_TOKENS,
                 system=f"{CAREER_OPS_RULES}\n\n{SYSTEM_PROMPT}",
                 messages=state["messages"],
-                extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
                 output_config={"effort": COMPOSE_EFFORT},
             )
         except (anthropic.APIError, httpx.HTTPError, TimeoutError) as exc:
@@ -1270,7 +1268,6 @@ async def run_tailor(
                 max_tokens=RETRY_MAX_TOKENS if empty else DRAFT_MAX_TOKENS,
                 system=f"{CAREER_OPS_RULES}\n\n{SYSTEM_PROMPT}",
                 messages=retry_messages,
-                extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
                 output_config={"effort": COMPOSE_EFFORT},
             )
             log.info(
@@ -5373,7 +5370,6 @@ async def _analyse_requirements(
     client: anthropic.AsyncAnthropic,
     *,
     model: str,
-    tier: str,
     jd_parsed: dict[str, Any],
     jd_clean: str,
     facts_payload: list[dict[str, Any]],
@@ -5417,7 +5413,6 @@ async def _analyse_requirements(
             max_tokens=ANALYSIS_MAX_TOKENS,
             system=f"{CAREER_OPS_RULES}\n\n{ANALYST_SYSTEM_PROMPT}",
             messages=[{"role": "user", "content": prompt}],
-            extra_headers={"x-manifest-tier": tier},
             **({"output_config": {"effort": effort}} if effort else {}),
         )
         _log_prompt_cache("analyst", 1, msg)

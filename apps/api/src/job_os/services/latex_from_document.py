@@ -321,18 +321,17 @@ async def build_template_from_upload(
         # refuses a non-streaming request with a budget that large.
         response = await create_message(
             client,
-            model=settings.anthropic_model_extract,
+            model=settings.anthropic_model_quality,
             max_tokens=MAX_TOKENS,
             system=CONTRACT,
             messages=messages,
-            # Deliberately the quality tier and not the sonnet one tailoring
-            # uses. This call is synchronous: somebody is watching a spinner
+            # Deliberately the quality model (Opus) and not the Sonnet one
+            # tailoring uses. This call is synchronous: somebody is watching a spinner
             # behind a proxy that gives up at 300 seconds. Measured on the same
             # PDF: quality took about two minutes per attempt, sonnet took four
             # for the first attempt alone and nine and a half for the run, then
             # failed on a truncated reply. A better template nobody receives is
             # worse than a good one that arrives.
-            extra_headers={"x-manifest-tier": settings.manifest_tier_quality},
         )
         reply = response_text(response)
         if not reply.strip():

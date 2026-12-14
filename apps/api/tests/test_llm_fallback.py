@@ -145,7 +145,6 @@ _TAILOR_KWARGS: dict[str, Any] = {
     "max_tokens": 32000,
     "system": "be terse",
     "messages": [{"role": "user", "content": "draft the resume"}],
-    "extra_headers": {"x-manifest-tier": "job-os-sonnet"},
     "output_config": {"effort": "high"},
 }
 

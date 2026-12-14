@@ -977,7 +977,6 @@ async def review_resume(
             max_tokens=max_tokens,
             system=CAREER_OPS_RULES,
             messages=messages,
-            extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
         )
         return response_text(response), response
 
@@ -1153,7 +1152,6 @@ async def revise_resume(
             max_tokens=REVISE_MAX_TOKENS,
             system=CAREER_OPS_RULES,
             messages=messages,
-            extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
         )
         return response_text(response)
 

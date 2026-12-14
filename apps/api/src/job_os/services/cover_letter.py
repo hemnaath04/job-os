@@ -1072,14 +1072,12 @@ async def _compose(
 ) -> tuple[CoverLetterAgentOutput, str]:
     """One writing pass, with the one retry a chatty or truncated reply earns."""
     system = f"{CAREER_OPS_RULES}\n\n{SYSTEM_PROMPT}"
-    tier = {"x-manifest-tier": settings.manifest_tier_sonnet}
     message = await create_message(
         client,
         model=settings.anthropic_model_tailor,
         max_tokens=DRAFT_MAX_TOKENS,
         system=system,
         messages=messages,
-        extra_headers=tier,
     )
     raw = response_text(message)
     try:
@@ -1110,7 +1108,6 @@ async def _compose(
             max_tokens=RETRY_MAX_TOKENS if empty else DRAFT_MAX_TOKENS,
             system=system,
             messages=retry_messages,
-            extra_headers=tier,
         )
         retry_raw = response_text(retry)
         try:

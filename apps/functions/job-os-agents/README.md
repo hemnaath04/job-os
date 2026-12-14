@@ -16,8 +16,9 @@ Recommended Appwrite configuration:
 - Scopes: rows read/write, files read/write
 - Function ID: `job-os-agents`
 
-Set `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`, the three model variables,
-the two Manifest tier variables, and `ANALYST_EFFORT=medium` as function variables.
+Set `ANTHROPIC_API_KEY` and `ANALYST_EFFORT=medium` as function variables.
+Leave `ANTHROPIC_BASE_URL` and the `ANTHROPIC_MODEL_*` variables unset so calls
+go straight to the Claude API with the defaults in `settings.py`.
 Appwrite injects the project ID, endpoint, and dynamic API key.
 
 ## Tests

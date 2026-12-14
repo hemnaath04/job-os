@@ -1275,10 +1275,7 @@ async def _one_pass(
 ) -> str:
     """One model call, returning its text.
 
-    `anthropic_model_tailor` with the sonnet tier, rather than a new setting.
-    The settings module records that job-os-sonnet serves claude-sonnet-5
-    whatever model id it is handed, so the tier header is what actually decides
-    the model and the id is decoration on this route.
+    Uses `anthropic_model_tailor` (Sonnet) rather than a new setting.
     """
     message = await create_message(
         client,
@@ -1286,7 +1283,6 @@ async def _one_pass(
         max_tokens=max_tokens,
         system=f"{CAREER_OPS_RULES}\n\n{SYSTEM_PROMPT}",
         messages=messages,
-        extra_headers={"x-manifest-tier": settings.manifest_tier_sonnet},
     )
     text = response_text(message)
     if not text.strip():

@@ -217,7 +217,7 @@ async def test_the_gateway_is_called_the_way_this_codebase_calls_it(gateway: _Ga
     """
     await enrich_job(JD)
     assert gateway.call_count == 1
-    assert gateway.sent[0]["extra_headers"]["x-manifest-tier"] == "job-os-sonnet"
+    assert "extra_headers" not in gateway.sent[0]
     assert gateway.sent[0]["max_tokens"] == job_enrich.MAX_TOKENS
     assert "one raw JSON object" in gateway.prompt()
 

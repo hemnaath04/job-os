@@ -249,7 +249,6 @@ async def test_the_compose_prompt_actually_carries_the_project_ranking(
             anthropic_api_key="test",
             anthropic_base_url="https://example.invalid",
             anthropic_model_tailor="manifest/auto",
-            manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
         ),
     )
@@ -419,7 +418,6 @@ async def test_one_writing_pass_when_nothing_is_left_to_repair(
             anthropic_api_key="test",
             anthropic_base_url="https://example.invalid",
             anthropic_model_tailor="manifest/auto",
-            manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
         ),
     )
@@ -506,7 +504,6 @@ async def test_an_unchecked_gap_is_not_proof_that_a_pass_would_be_wasted(
             anthropic_api_key="test",
             anthropic_base_url="https://example.invalid",
             anthropic_model_tailor="manifest/auto",
-            manifest_tier_sonnet="job-os-sonnet",
             analyst_effort=None,
         ),
     )
@@ -560,7 +557,6 @@ async def test_an_analyst_bullet_id_that_does_not_exist_never_reaches_the_writer
     analysis = await tailor._analyse_requirements(
         FakeAnthropic(),
         model="manifest/auto",
-        tier="job-os-sonnet",
         jd_parsed=JD,
         jd_clean="",
         facts_payload=[],
@@ -585,7 +581,6 @@ async def test_a_failed_analyst_call_does_not_sink_the_run() -> None:
     analysis = await tailor._analyse_requirements(
         FakeAnthropic(),
         model="manifest/auto",
-        tier="job-os-sonnet",
         jd_parsed=JD,
         jd_clean="",
         facts_payload=[],

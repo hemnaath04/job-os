@@ -32,7 +32,6 @@ SETTINGS = SimpleNamespace(
     anthropic_api_key="test",
     anthropic_base_url="https://example.invalid",
     anthropic_model_tailor="manifest/auto",
-    manifest_tier_sonnet="job-os-sonnet",
 )
 
 
@@ -136,7 +135,7 @@ async def test_a_pass_whose_claims_were_deleted_earns_a_repair(
     result = await _run()
 
     assert len(calls) == 2
-    assert calls[0]["extra_headers"] == {"x-manifest-tier": "job-os-sonnet"}
+    assert "extra_headers" not in calls[0]
     repair_turn = calls[1]["messages"][-1]["content"]
     assert "unverified_number(40%)" in repair_turn
     assert "cut failures by 40%" in repair_turn
